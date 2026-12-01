@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.python-version.local
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Data, models and experiment artifacts (keep in S3 / MLflow, never in git)
+data/
+models/
+mlruns/
+mlartifacts/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.h5
+*.parquet
+*.npz
+
+# Infra
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

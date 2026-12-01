@@ -1,0 +1,54 @@
+[project]
+name = "ml-project-template"
+version = "0.1.0"
+description = "Starter for the upskilling-plan projects: uv, ruff, mypy, pytest, pre-commit, docs/"
+readme = "README.md"
+authors = [{ name = "Your Name" }]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.14"]
+build-backend = "uv_build"
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade,
+# N naming, SIM simplify, RUF ruff-specific
+select = ["E", "W", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["E501"] # the formatter owns line length
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+files = ["src", "tests", "scripts"]
+strict = true
+warn_unreachable = true
+# Most ML libraries ship without stubs; don't let that block the type check.
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: end-to-end tests that touch the filesystem, a service or a model (uv run pytest -m integration)",
+]
